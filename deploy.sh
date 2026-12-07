@@ -4,11 +4,11 @@
 #   sh deploy.sh            # 저장소가 이미 있을 때: 푸시 + Pages 활성화 + 접속 확인
 #   sh deploy.sh --create   # 저장소 생성부터 시도 (GitHub App에 Administration 권한 필요)
 #
-# 저장소: gagiyo/hymn-player · 사이트: https://gagiyo.github.io/hymn-player/
+# 저장소: gagiyo/praysong-player · 사이트: https://gagiyo.github.io/praysong-player/
 set -eu
 
-REPO="gagiyo/hymn-player"
-SITE="https://gagiyo.github.io/hymn-player/"
+REPO="gagiyo/praysong-player"
+SITE="https://gagiyo.github.io/praysong-player/"
 DIR=$(cd "$(dirname "$0")" && pwd)
 EXPECT=645
 
@@ -18,7 +18,7 @@ need_repo_help() {
 createRepository / POST /user/repos → 403 Resource not accessible by integration).
 
 가장 확실한 해결: 사용자가 https://github.com/new 에서
-  Owner gagiyo · Repository name hymn-player · Public
+  Owner gagiyo · Repository name praysong-player · Public
   README/.gitignore/license 추가 없이 Create
 만든 뒤 이 스크립트를 다시 실행하면 푸시·Pages 활성화·접속 확인까지 진행합니다.
 
