@@ -2,8 +2,8 @@
 
 새찬송가 **1~645장**을 끊김 없이 연속 재생하는 단일 페이지 앱입니다. PC 없이 휴대폰 브라우저에서 바로 열리고, 홈 화면에 추가하면 앱처럼 뜹니다. 재생 위치·모드·목록은 그 기기 브라우저(localStorage)에 저장되어 **꺼도 끊긴 지점부터** 이어 듣습니다.
 
-- **앱 주소**: https://gagiyo.github.io/hymn-player/
-- **저장소**: https://github.com/gagiyo/hymn-player
+- **앱 주소**: https://gagiyo.github.io/praysong-player/
+- **저장소**: https://github.com/gagiyo/praysong-player
 - **호스팅**: GitHub Pages (`main` 브랜치 루트, Jekyll 미사용 — `.nojekyll`)
 
 ## 배포 (처음 한 번)
@@ -12,8 +12,14 @@
 sh deploy.sh            # 푸시 → GitHub Pages 활성화 → 200·645곡 확인까지
 ```
 
-저장소가 아직 없으면 사용자가 https://github.com/new 에서 Owner `gagiyo`, name `hymn-player`, **Public**, README 없이 만든 뒤 다시 실행합니다. (Pickle의 GitHub 연결은 앱 설치 토큰이라 개인 계정에 저장소를 새로 만들 권한이 없습니다.)
-Pages API가 403이면 저장소 Settings → Pages → Source: `Deploy from a branch`, Branch `main` / `(root)`로 직접 설정합니다.
+저장소가 아직 없으면 사용자가 https://github.com/new 에서 Owner `gagiyo`, name `praysong-player`, **Public**, README 없이 만든 뒤 다시 실행합니다. (Pickle의 GitHub 연결은 앱 설치 토큰이라 개인 계정에 저장소를 새로 만들 권한이 없습니다.)
+
+Pickle 쪽 GitHub 권한에서 두 가지는 사용자가 직접 해야 합니다(앱 설치에 `pages`·`workflows` 권한이 없음):
+
+1. **저장소 접근**: https://github.com/settings/installations/184200689 → Configure → Repository access 에 `praysong-player` 추가 → Save. (없으면 푸시가 `403 Permission ... denied`)
+2. **Pages 켜기**: https://github.com/gagiyo/praysong-player/settings/pages → Source: `Deploy from a branch`, Branch `main` / `(root)` → Save. (API로는 `403 Resource not accessible by integration`)
+
+2026-12-07 배포 때 위 두 단계를 거쳐 켰습니다. 이후 갱신 푸시는 Pages가 알아서 다시 빌드합니다.
 
 ## 기능
 
@@ -86,4 +92,4 @@ python3 update_links.py --update --numbers 1,2,346
 
 ## 만든 경위
 
-어머님이 휴대폰에서 찬송가를 들으실 수 있도록 만든 앱입니다. 처음에는 PC에서 `server.py`를 띄워 같은 와이파이로 접속하는 방식이었고(`work/hymn-player`), 이제 주소가 바뀌지 않는 GitHub Pages로 옮겼습니다.
+어머님이 휴대폰에서 찬송가를 들으실 수 있도록 만든 앱입니다. 처음에는 PC에서 `server.py`를 띄워 같은 와이파이로 접속하는 방식이었고(`work/hymn-player`), 이제 주소가 바뀌지 않는 GitHub Pages(`https://gagiyo.github.io/praysong-player/`)로 옮겼습니다.
